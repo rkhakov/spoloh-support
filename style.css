@@ -1,0 +1,73 @@
+/* Colors, letters and glass of the game, see Spoloh/UI/Style.swift there. */
+:root {
+  color-scheme: dark;
+  --night: #0b1330; --frost: #eef4ff; --mist: #a9b8dc; --aurora: #74f2c0; --ember: #ffc766;
+  --sky: linear-gradient(90deg, #74f2c0, #7fd8ff, #a98bff);
+  --glass: linear-gradient(#1a2650, #0f1a3f);
+  --serif: ui-serif, "New York", Georgia, "Hiragino Mincho ProN", "Songti SC", AppleMyungjo, serif;
+  --round: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; background: var(--night) }
+body { color: var(--frost); font: 500 1.0625rem/1.55 var(--round); overflow-wrap: break-word }
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.2; text-wrap: balance; hyphens: auto; -webkit-hyphens: auto }
+a { color: var(--aurora); text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px }
+.column { width: min(100% - 2.5rem, 68rem); margin-inline: auto }
+
+/* The title screen of the game */
+.hero { position: relative; display: flex; flex-direction: column; min-height: min(94svh, 54rem); isolation: isolate }
+.hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent) }
+.title { display: grid; justify-items: center; gap: .9rem; padding-top: clamp(.5rem, 3svh, 2rem); text-align: center; text-shadow: 0 1px 2px #0009 }
+.title img { display: block; width: min(76vw, 27rem); height: auto }
+.title h1 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem) }
+.contact { margin: auto auto 0; padding: 1.5rem 1.75rem 1.6rem; width: min(100% - 2.5rem, 38rem); text-align: center }
+.address + p { margin-top: .8rem; color: var(--mist); font-size: .97rem }
+.button { display: inline-block; margin: 1.1rem 0 .7rem; padding: .8rem 1.7rem; border: 1px solid #ffffff8c; border-radius: 99rem;
+  background: var(--sky); color: var(--night); font-weight: 700; font-size: 1.15rem; text-decoration: none }
+.button:hover { filter: brightness(1.08) }
+.button:active { transform: scale(.96) }
+.address { display: block; font-weight: 600 }
+
+.glass { border: 1px solid #ffffff2e; border-radius: 1.5rem; background: var(--glass) }
+
+/* Languages */
+.bar { display: flex; justify-content: flex-end; padding-block: 1rem }
+.languages { position: relative; z-index: 2 }
+.languages summary { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99rem; cursor: pointer; font-weight: 600; list-style: none }
+.languages summary::-webkit-details-marker { display: none }
+.languages svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--aurora); stroke-width: 1.6 }
+.languages ul { position: absolute; right: 0; top: calc(100% + .5rem); min-width: 13rem; padding: .5rem; list-style: none; box-shadow: 0 1rem 2.5rem #0008 }
+.languages li a { display: block; padding: .5rem .85rem; border-radius: .9rem; color: var(--frost); text-decoration: none }
+.languages li a:hover { background: #ffffff17 }
+.languages li a[aria-current] { color: var(--aurora) }
+
+/* Questions, like cards of the atlas in the game */
+.questions { padding-block: clamp(3rem, 7vw, 5rem) 3rem }
+.questions h2 { margin-bottom: 1.6rem; font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.2rem) }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem }
+.card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: .4rem 1.1rem; padding: 1.1rem 1.4rem 1.2rem .9rem }
+.card img { width: 100%; height: auto; scale: 1.18 }
+.card h3 { margin-bottom: .4rem; font-size: 1.22rem }
+.card p { color: #d5def4; font-size: 1rem }
+
+/* Privacy policy */
+.policy .hero { min-height: min(78svh, 42rem) }
+.policy .hero > img { object-position: 22% 50% }
+.policy .title { padding-inline: 1.25rem }
+.policy .title img { width: min(52vw, 15rem) }
+.policy .title h1 { max-width: 100%; font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.7rem) }
+.policy article { width: min(100% - 2.5rem, 42rem); margin: -4rem auto 3rem; position: relative }
+.promise { padding: 1.5rem 1.75rem; margin-bottom: 2.4rem }
+.promise strong { display: block; margin-bottom: .35rem; color: var(--aurora); font: 800 1.35rem/1.3 var(--serif) }
+.policy h2 { margin: 1.9rem 0 .4rem; font-size: 1.3rem }
+.policy article > p { color: #d5def4 }
+
+footer { padding-block: 1.6rem 2.6rem; border-top: 1px solid #ffffff1f; color: var(--mist) }
+footer .column { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem }
+
+@media (max-width: 30rem) {
+  .card { grid-template-columns: 5.25rem minmax(0, 1fr); padding: 1rem 1.1rem 1.1rem .7rem; gap: .4rem .8rem; align-items: start }
+  .contact { padding-inline: 1.2rem }
+}

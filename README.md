@@ -1,7 +1,13 @@
 # Spoloh support
 
-Support page and privacy policy of [Spoloh](https://rkhakov.github.io/spoloh-support/), a tower defense game for iPhone, iPad and Mac.
+Support page and privacy policy of [Spoloh](https://rkhakov.github.io/spoloh-support/), a tower defense game for iPhone, iPad and Mac. The site speaks the nine languages of the game.
 
 To ask a question or report a bug, write to support@khakov.com.
 
-GitHub Pages publishes every push to `main`. The game links to `index.html` and `privacy.html`, so keep these names.
+## Changing the site
+
+The texts are in `texts.py`, the look is in `style.css`. After a change run `./build.py`, which writes the pages, and commit them too. GitHub Pages publishes every push to `main`.
+
+The game opens `index.html` and `privacy.html` in the folder of its language, English at the root. The App Store has the same addresses. Keep the names of the files and folders.
+
+The pictures in `art` come from the renderer of the game.
