@@ -1,0 +1,21 @@
+name: Tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # GitHub Pages publishes the committed pages, so they must match the texts.
+      - name: Pages are up to date
+        run: |
+          ./build.py
+          git add -A
+          git diff --cached --exit-code
+      - name: Texts and links
+        run: ./test.py
